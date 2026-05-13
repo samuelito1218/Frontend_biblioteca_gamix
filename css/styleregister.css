@@ -1,0 +1,370 @@
+/* =============================================
+       VARIABLES — Paleta Gamix
+    ============================================= */
+:root {
+    --bg-dark: #0a0c10;
+    --bg-card: #13151c;
+    --bg-input: #1a1d27;
+    --border: #252836;
+    --border-focus: #1db992;
+    --accent: #1db992;
+    --accent-dark: #0f7a60;
+    --accent-glow: rgba(29, 185, 146, 0.15);
+    --text: #e8eaf0;
+    --text-muted: #5a6070;
+    --text-label: #8b92a5;
+    --error: #ffffff;
+    --success: #1db992;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Exo 2', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* =============================================
+       FONDO — Atmósfera gaming
+    ============================================= */
+.bg-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+        radial-gradient(ellipse 60% 50% at 85% 50%, rgba(29, 185, 146, 0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 15% 30%, rgba(29, 185, 146, 0.05) 0%, transparent 70%),
+        radial-gradient(ellipse 80% 40% at 50% 100%, rgba(15, 122, 96, 0.08) 0%, transparent 60%),
+        #0a0c10;
+}
+
+.bg-grid {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background-image:
+        linear-gradient(rgba(29, 185, 146, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(29, 185, 146, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+}
+
+.bg-lines {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.bg-lines::before,
+.bg-lines::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 200%;
+    background: linear-gradient(to bottom, transparent, rgba(29, 185, 146, 0.06), transparent);
+    transform: rotate(-25deg);
+}
+
+.bg-lines::before {
+    right: 20%;
+    top: -50%;
+}
+
+.bg-lines::after {
+    left: 15%;
+    top: -50%;
+}
+
+.particles {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: rise linear infinite;
+}
+
+@keyframes rise {
+    0% {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+
+    5% {
+        opacity: 1;
+    }
+
+    95% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+.bg-watermark {
+    position: fixed;
+    bottom: -60px;
+    left: -60px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 220px;
+    font-weight: 700;
+    letter-spacing: 10px;
+    color: rgba(29, 185, 146, 0.025);
+    user-select: none;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* =============================================
+       TARJETA — layout horizontal (form | imagen)
+    ============================================= */
+.card {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    width: 860px;
+    max-width: 95vw;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow:
+        0 0 0 1px rgba(29, 185, 146, 0.05),
+        0 32px 80px rgba(0, 0, 0, 0.6),
+        0 0 60px rgba(29, 185, 146, 0.04);
+}
+
+/* ---- Lado izquierdo: formulario ---- */
+.card-form {
+    flex: 1;
+    background: var(--bg-card);
+    padding: 40px 44px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.card-form::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--accent), transparent);
+}
+
+/* ---- Lado derecho: imagen ---- */
+.card-image {
+    width: 300px;
+    min-width: 300px;
+    background: #0d0f15;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-image: url('../img/registro.png');
+    background-size: cover;
+    background-position: center;
+
+}
+
+/* Overlay para integrar con el formulario */
+.card-image::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to left, transparent 55%, var(--bg-card) 100%);
+    z-index: 1;
+}
+
+.card-image::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 3px,
+            rgba(0, 0, 0, 0.07) 3px, rgba(0, 0, 0, 0.07) 4px);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.img-placeholder {
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: rgba(29, 185, 146, 0.2);
+}
+
+.img-placeholder p {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: rgba(29, 185, 146, 0.25);
+}
+
+/* ---- Logo ---- */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.logo-circle {
+     width: 200px;
+     display: flex;
+     align-items: center;
+     overflow: hidden;
+
+
+ }
+
+
+
+.brand-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    color: var(--text);
+}
+
+/* ---- Título ---- */
+.form-title {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.form-divider {
+    height: 1px;
+    background: linear-gradient(to right, var(--accent), transparent);
+    margin-bottom: 20px;
+    opacity: 0.4;
+}
+
+/* ---- Campos ---- */
+.field {
+    margin-bottom: 13px;
+}
+
+.field label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--text-label);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.field input {
+    width: 100%;
+    padding: 10px 14px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: 'Exo 2', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field input::placeholder {
+    color: var(--text-muted);
+}
+
+.field input:focus {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+/* ---- Botón ---- */
+.btn-primary {
+    width: 100%;
+    padding: 12px;
+    margin-top: 4px;
+    background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s, box-shadow 0.2s;
+}
+
+.btn-primary:hover {
+    opacity: 0.92;
+    box-shadow: 0 4px 20px rgba(29, 185, 146, 0.25);
+}
+
+.btn-primary:active {
+    transform: scale(0.99);
+}
+
+/* ---- Mensaje del backend ---- */
+#mensaje {
+    margin-top: 10px;
+    font-size: 12px;
+    text-align: center;
+    min-height: 18px;
+    letter-spacing: 0.3px;
+}
+
+#mensaje.error {
+    color: var(--error);
+}
+
+#mensaje.success {
+    color: var(--success);
+}
+
+/* ---- Link al login ---- */
+.login-link {
+    margin-top: auto;
+    padding-top: 20px;
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.login-link a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    transition: opacity 0.2s;
+}
+
+.login-link a:hover {
+    opacity: 0.75;
+}

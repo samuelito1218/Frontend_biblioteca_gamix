@@ -1,0 +1,322 @@
+
+Claude terminó la respuesta
+Dijiste: separame esto en archivos correctamente, mira la estructura actual del frontend:
+1778700491504_image.png
+
+<!DOCTYPE html> <html lang="es"> <head> <meta charset="UTF-8" /> <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <title>GAMIX — Panel</title> <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;50
+
+pasted
+
+separame esto en  archivos correctamente, mira la estructura actual del frontend:
+La lógica esta bien
+
+14:28
+Claude respondió: Entiendo.
+
+Reading the frontend design skill
+Reading the frontend design skill
+Entiendo. Tienes el HTML de panelUsuario.html y necesitas que el CSS (styleUsuario.css) esté separado correctamente. El HTML ya está bien estructurado. Voy a generar el archivo CSS completo y coherente para ese panel.
+
+
+Creó un archivo, archivo leído
+Creó un archivo, archivo leído
+Aquí tienes el styleUsuario.css completo y bien separado. Lo que cubre, organizado por secciones:
+
+Variables & Reset — tokens de color, tipografía, radios, sombras para todo el panel.
+
+Fondo decorativo — .bg-layer (gradientes radiales), .bg-grid (cuadrícula sutil), .bg-watermark ("GAMIX" gigante translúcido), .particles con animación floatUp.
+
+Shell & Navbar — layout flex, logo, buscador global, tabs centrados con estado .active, chip de usuario y botón logout.
+
+Sidebar — navegación con .sidebar-link + estado activo, badge contador de biblioteca, lista de géneros con .genre-item.
+
+Main / Panels — .panel / .panel.active para el tab switching, section-header, section-divider con gradiente de acento, buscador interno.
+
+Game Grid & Cards — grid responsive con auto-fill, card con imagen, tags de género/plataforma, precio y botones .btn-buy, .btn-owned, .btn-remove.
+
+Estados — .loading-row con spinner, .empty-state cuando no hay juegos.
+
+Toast — animación slide-up con .show.
+
+Responsive — breakpoints en 900px (oculta sidebar) y 600px (grid 2 columnas, oculta nombre de usuario).
+
+El panelUsuario.html ya tenía <link rel="stylesheet" href="../css/styleUsuario.css" /> correctamente apuntando a este archivo, así que no necesitas cambiar nada en el HTML.
+
+
+Styleusuario
+Código · CSS 
+Dijiste: mmm no entendiste, queria un archivo css correspondiente, la lógica js y el html separados, por cierto este es el archivo css original, por lo que corrobora o …
+
+:root { --bg: #0a0c10; --bg-card: #13151c; --bg-input: #1a1d27; --border: #1e2130; --accent: #1db992; --accent-dark: #0f7a60; --accent-glow: rgba(29, 185, 146, 0.12); --text: #e8eaf0; --text-muted: #4b5263; --danger: #e05c5c; } * { margin: 0
+
+pasted
+
+mmm no entendiste, queria un archivo css correspondiente, la lógica js y el html separados, por cierto este es el archivo css original, por lo que corrobora o mira como integrarlo con lo que te mande:
+
+14:30
+Claude respondió: Entiendo, quieres los 3 archivos separados: panelUsuario.
+Entiendo, quieres los 3 archivos separados: panelUsuario.html, styleUsuario.css y panelusuario.js — cada uno en su lugar correcto, con el CSS fusionando el original que me pasas con lo que generé antes.
+
+Déjame ver qué tienes actualmente para el JS:
+
+
+Checking uploads for panelusuario.js
+Checking uploads for panelusuario.js
+No tengo el JS. Lo que sí tengo es el HTML completo y el CSS original. Voy a generar los 3 archivos:
+
+panelUsuario.html — limpio, solo estructura
+styleUsuario.css — fusión del CSS original con los estilos del panel
+panelusuario.js — toda la lógica extraída del HTML (actualmente referenciada externamente, así que lo armo basado en lo que se infiere del HTML)
+
+Se crearon 4 archivos, ejecutó un comando, archivo leído
+Se crearon 4 archivos, ejecutó un comando, archivo leído
+Los 3 archivos correctamente separados, cada uno en su lugar de la estructura FRONTUSUARIOS:
+
+html/panelUsuario.html — Solo estructura, sin nada de lógica. Referencia al CSS y al JS como ya los tenías.
+
+css/styleUsuario.css — CSS fusionado: las variables y paleta original de tu proyecto (--accent: #1db992, --bg: #0a0c10, etc.) integradas con todos los estilos del panel (navbar, sidebar, cards, toast, partículas, responsive).
+
+js/panelusuario.js — Toda la lógica completa:
+
+loadSession() — lee sesión, muestra nombre/letra/rol, activa botón Admin
+cerrarSesion() — limpia storage y redirige
+switchTab() — maneja Store ↔ Library
+loadCatalog() / renderCatalog() — fetch + filtro por búsqueda y género
+loadLibrary() / renderLibrary() — fetch + badge contador
+comprarJuego() / eliminarJuego() — POST/DELETE al backend
+buildGenreList() / filterGenre() — géneros dinámicos
+initGlobalSearch() — buscador del navbar sincronizado con el catálogo
+showToast() y initParticles() — UI extras
+Nota: La URL del backend está como const API = 'http://localhost:8080/api' en el JS — ajústala a donde apunte tu servidor real.
+
+
+Panelusuario
+Código · HTML 
+
+Styleusuario
+Código · CSS 
+
+Panelusuario
+JS 
+Dijiste: asi estaba el panelusuario.
+asi estaba el panelusuario.js original jajaja:
+
+
+// Leer el nombre del usuario desde el token JWT
+const token = localStorage.getItem("token");
+
+if (!token) {
+    window.location.href = "../index.html";
+} else {
+    const payload = JSON.parse(atob(token.split(".")[1]));
+    const nombre = payload.usuario || "Usuario";
+    document.getElementById("userNombre").textContent = nombre;
+    document.getElementById("userLetra").textContent = nombre[0].toUpperCase();
+}
+
+// Cerrar sesión — elimina el token y redirige al login
+function cerrarSesion() {
+    localStorage.removeItem("token");
+    window.location.href = "../index.html";
+}
+
+// Partículas decorativas
+const container = document.getElementById("particles");
+for (let i = 0; i < 20; i++) {
+    const p = document.createElement("div");
+    p.className = "particle";
+    const size = Math.random() * 3 + 1;
+    p.style.cssText = `
+        width: ${size}px; height: ${size}px;
+        left: ${Math.random() * 100}%;
+        opacity: ${Math.random() * 0.4 + 0.1};
+        animation-duration: ${Math.random() * 18 + 12}s;
+        animation-delay: -${Math.random() * 18}s;
+      `;
+    container.appendChild(p);
+}
+Mostrar más
+14:38
+Claude respondió: Ah claro, es JWT y mucho más simple.
+Ah claro, es JWT y mucho más simple. Te corrijo el JS para que use exactamente tu lógica original, solo limpia y bien organizada:
+
+
+Ejecutó un comando, creó un archivo, archivo leído
+Ejecutó un comando, creó un archivo, archivo leído
+Listo. Conservé tu lógica exacta y solo agregué switchTab() que el HTML necesita para los botones de navegación. Nada más. El resto — catálogo, biblioteca, etc. — va en otros archivos cuando los necesites.
+
+
+Panelusuario
+JS 
+
+
+¿Quieres recibir una notificación cuando Claude responda?
+
+
+
+Claude es IA y puede cometer errores. Por favor, verifica nuevamente las respuestas.
+Panelusuario · HTML
+Copiar
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GAMIX — Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/styleUsuario.css" />
+</head>
+<body>
+ 
+<!-- Fondo decorativo -->
+<div class="bg-layer"></div>
+<div class="bg-grid"></div>
+<div class="particles" id="particles"></div>
+<div class="bg-watermark">GAMIX</div>
+ 
+<div class="shell">
+ 
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo-wrap">
+                <img src="../img/logo.png" alt="GAMIX" />
+            </div>
+            <div class="nav-search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" id="globalSearch" placeholder="Buscar juegos, géneros, plataformas..." />
+            </div>
+        </div>
+ 
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="switchTab('store', this)">Store</button>
+            <button class="nav-tab" onclick="switchTab('library', this)">Library</button>
+            <button class="nav-tab" id="adminTabBtn" onclick="window.location.href='panelAdmin.html'" style="display:none">⬡ Admin</button>
+        </div>
+ 
+        <div class="nav-right">
+            <div class="user-chip">
+                <div class="user-avatar" id="userLetra">U</div>
+                <div class="user-info-wrap">
+                    <span class="user-nombre" id="userNombre">Usuario</span>
+                    <span class="user-role" id="userRole"></span>
+                </div>
+            </div>
+            <button class="btn-logout" onclick="cerrarSesion()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+                Salir
+            </button>
+        </div>
+    </nav>
+ 
+    <div class="body-wrap">
+ 
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-label">Navegación</div>
+                <nav class="sidebar-nav">
+                    <a class="sidebar-link active" id="sideStore" onclick="switchTab('store', null)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                            <polyline points="9 22 9 12 15 12 15 22"/>
+                        </svg>
+                        Store
+                    </a>
+                    <a class="sidebar-link" id="sideLib" onclick="switchTab('library', null)">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="3" width="6" height="18"/>
+                            <rect x="9" y="8" width="6" height="13"/>
+                            <rect x="16" y="5" width="6" height="16"/>
+                        </svg>
+                        Library
+                        <span class="badge" id="libBadge">0</span>
+                    </a>
+                </nav>
+            </div>
+ 
+            <div class="sidebar-section">
+                <div class="sidebar-label">Géneros</div>
+                <div class="genre-list" id="genreList">
+                    <div class="genre-item active" onclick="filterGenre('')">Todos</div>
+                </div>
+            </div>
+        </aside>
+ 
+        <!-- MAIN -->
+        <main class="main">
+ 
+            <!-- STORE -->
+            <div class="panel active" id="panelStore">
+                <div class="section-header">
+                    <div class="section-title-wrap">
+                        <div class="section-title">Explore <span>More</span></div>
+                        <span class="section-count" id="catalogCount">0 juegos</span>
+                    </div>
+                    <div class="section-search">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <input type="text" id="searchCatalog" placeholder="Filtrar catálogo..." oninput="renderCatalog()" />
+                    </div>
+                </div>
+                <div class="section-divider"></div>
+                <br/>
+                <div class="game-grid" id="catalogGrid">
+                    <div class="loading-row">
+                        <div class="spinner"></div>
+                        Cargando catálogo...
+                    </div>
+                </div>
+            </div>
+ 
+            <!-- LIBRARY -->
+            <div class="panel" id="panelLibrary">
+                <div class="section-header">
+                    <div class="section-title-wrap">
+                        <div class="section-title">Mi <span>Biblioteca</span></div>
+                        <span class="section-count" id="libCount">0 juegos</span>
+                    </div>
+                    <div class="section-search">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <input type="text" id="searchLib" placeholder="Filtrar biblioteca..." oninput="renderLibrary()" />
+                    </div>
+                </div>
+                <div class="section-divider"></div>
+                <br/>
+                <div class="game-grid" id="libGrid">
+                    <div class="loading-row">
+                        <div class="spinner"></div>
+                        Cargando biblioteca...
+                    </div>
+                </div>
+            </div>
+ 
+        </main>
+    </div>
+</div>
+ 
+<!-- TOAST -->
+<div id="toast"><div class="toast-dot"></div><span id="toastMsg"></span></div>
+ 
+<script src="../js/panelusuario.js"></script>
+ 
+</body>
+</html>
+ 
+
+
+
+
